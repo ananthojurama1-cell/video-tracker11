@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Private Video</title>
+  </head>
+  <body style="text-align:center; font-family:sans-serif;">
+    <h2>Private Video</h2>
+    <video id="vid" controls width="80%">
+      <source src="https://www.dropbox.com/scl/fi/z3fvr5ir3fu9i7qugro2f/Video-by-epicfoodietraveller-1.mp4?rlkey=iemz4s3ajfdzf27w4lez924j4&st=vro2fla6&dl=1" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+
+    <script>
+      const token = new URL(window.location.href).searchParams.get("t") || "unknown";
+      const vid = document.getElementById("vid");
+
+      function send(ev) {
+        navigator.sendBeacon("/api/track", JSON.stringify({
+          token,
+          event: ev,
+          time: Date.now()
+        }));
+      }
+
+      vid.addEventListener("play", () => send("play"));
+      vid.addEventListener("ended", () => send("ended"));
+    </script>
+  </body>
+</html>
